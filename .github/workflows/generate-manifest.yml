@@ -1,0 +1,51 @@
+name: Generate Test Manifest
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/generate-manifest.yml'
+      - 'index.html'
+      - 'extended-profile/index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tests/**'
+
+concurrency:
+  group: manifest-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    name: Generate Test Manifest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - name: Check for manifest changes
+        id: changes
+        run: |
+          if git diff --quiet --ignore-space-at-eol -- tests/manifest.html; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Report manifest changes for fork PRs
+        if: steps.changes.outputs.changed == 'true' && github.event.pull_request.head.repo.full_name != github.repository
+        run: echo '::warning::The generated test manifest needs an update on a repository branch.'
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        if: steps.changes.outputs.changed == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          file_pattern: tests/manifest.html
+          commit_message: Generate test manifest
+          commit_user_name: Report generation bot
+          commit_user_email: '<>'
