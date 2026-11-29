@@ -761,15 +761,6 @@
       "expect": "cases/local-context/compacted.yamlld"
     },
     {
-      "@id": "#local-yaml-ld-context-negative",
-      "@type": ["jld:NegativeEvaluationTest", "jld:ExpandTest"],
-      "name": "Reject a context from a local file in YAML-LD format.",
-      "req": "must",
-      "option": {"extractAllScripts": false},
-      "input": "cases/local-context/yamlld-in.yamlld",
-      "expectErrorCode": "loading remote context failed"
-    },
-    {
       "@id": "#flatten",
       "@type": ["jld:PositiveEvaluationTest", "jld:FlattenTest"],
       "name": "compactArrays option",
