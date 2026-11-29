@@ -659,12 +659,11 @@
     YAML-LD document MAY use YAML syntax.
   </p>
 
-  <p id="external-contexts" data-tests="manifest.html#local-yaml-ld-context-negative">
-    A context document loaded from a URI MUST be serialized as JSON. A processor MUST reject an
-    external context document with the media type <code>application/yaml</code>
-    or a media type ending in <code>+yaml</code>, and MUST report a
-    <a data-cite="JSON-LD11-API#dom-jsonlderrorcode-loading-remote-context-failed">loading-remote-context-failed</a>
-    error. This requirement also applies to nested contexts and <code>@import</code>.
+  <p id="external-contexts">
+    A processor is not required to support context documents serialized as YAML.
+    For interoperability, authors SHOULD provide referenced context documents in JSON
+    serialization with a JSON media type. This includes contexts referenced from other
+    context documents and through <code>@import</code>.
   </p>
 
   <section id="versions">
