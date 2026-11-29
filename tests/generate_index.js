@@ -73,7 +73,7 @@ async function generateHtml(jsonld, manifest, hpath) {
     <title>${manifest.name}</title>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
     <link rel="alternate" href="${manifest.id}">
-    <link rel="styesheet" href="https://www.w3.org/StyleSheets/TR/base">
+    <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/base">
     <style>
       dl.entry dt { font-weight: bold}
     </style>
@@ -227,9 +227,7 @@ async function generateHtml(jsonld, manifest, hpath) {
 </html>
 `;
   // Write out the HTML version of the manifest
-  fs.writeFile(hpath, html, (err) => {
-    if (err) {console.log(err)};
-  });
+  await writeFile(hpath, html);
 }
 
 async function main(jsonld, html, issueMap) {
@@ -237,20 +235,20 @@ async function main(jsonld, html, issueMap) {
   const hpath = path.join(__dirname, html);
 
   // Read in JSON-LD manifest
-  readFile(mpath)
+  return readFile(mpath)
     .then((data) => JSON.parse(data))
-    .then((manifest) => {
+    .then(async (manifest) => {
       // Annotate the manifest with spec references.
       const annotatedManifest = annotateManifest(jsonld, manifest, issueMap[html] || {});
 
       // Generate the HTML version using the annotated manifest.
-      generateHtml(jsonld, annotatedManifest, hpath);
+      await generateHtml(jsonld, annotatedManifest, hpath);
  
       // Recursively transform referenced manifests
       for(var entry of manifest.sequence) {
         if(typeof entry === 'string') {
           // Recursively generate referenced test manifest
-          main(entry, entry.replace('jsonld', 'html'), issueMap);
+          await main(entry, entry.replace('jsonld', 'html'), issueMap);
         }
       }
 
@@ -267,4 +265,4 @@ await extractIssueMap(
 );
 
 // Convert manifest, which will recursively convert referenced manifests.
-main("manifest.jsonld", "manifest.html", issueMap);
+await main("manifest.jsonld", "manifest.html", issueMap);
