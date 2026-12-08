@@ -660,10 +660,15 @@
   </p>
 
   <p id="external-contexts">
-    A processor is not required to support context documents serialized as YAML.
-    For interoperability, authors SHOULD provide referenced context documents in JSON
-    serialization with a JSON media type. This includes contexts referenced from other
-    context documents and through <code>@import</code>.
+    Processors MAY support context documents serialized as YAML, including
+    contexts referenced from other context documents or through <code>@import</code>.
+  </p>
+
+  <p class="note" title="Publishing remote contexts">
+    The <a href="https://github.com/w3c/json-ld-api/pull/746">JSON-LD API proposal for publishing remote contexts</a>
+    would require publishers to make JSON-LD available for contexts published over HTTP or HTTPS.
+    JSON-LD would be the default for GET requests without an <code>Accept</code> header.
+    Publishers could offer other serializations through content negotiation.
   </p>
 
   <section id="versions">
