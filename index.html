@@ -635,8 +635,6 @@
 <section id="conformance" data-tests="
     manifest.html#local-json-ld-context,
     manifest.html#compact-local-json-ld-context,
-    manifest.html#local-yaml-ld-context,
-    manifest.html#compact-local-yaml-ld-context,
     manifest.html#flatten,
     manifest.html#frame-t0001">
   <p>
@@ -651,6 +649,26 @@
   <p>
     For convenience, normative statements for documents are often phrased
     as statements on the properties of the document.
+  </p>
+
+  <p id="json-ld-contexts">
+    YAML-LD does not define a separate context or frame language. After conversion
+    to the JSON-LD [=internal representation=], <code>@context</code> and frame values
+    MUST follow the grammar and value space defined by [[JSON-LD11]] and
+    [[JSON-LD11-FRAMING]], or later versions. A context written inline in a
+    YAML-LD document MAY use YAML syntax.
+  </p>
+
+  <p id="external-contexts">
+    Processors MAY support context documents serialized as YAML, including
+    contexts referenced from other context documents or through <code>@import</code>.
+  </p>
+
+  <p class="note" title="Publishing remote contexts">
+    The <a href="https://github.com/w3c/json-ld-api/pull/746">JSON-LD API proposal for publishing remote contexts</a>
+    would require publishers to make JSON-LD available for contexts published over HTTP or HTTPS.
+    JSON-LD would be the default for GET requests without an <code>Accept</code> header.
+    Publishers could offer other serializations through content negotiation.
   </p>
 
   <section id="versions">

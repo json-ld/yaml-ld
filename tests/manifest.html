@@ -1482,52 +1482,6 @@
                 </dl>
               </dd>
 
-              <dt id="local-yaml-ld-context">
-                Test local-yaml-ld-context Load a context from a local file in YAML-LD format.
-              </dt>
-              <dd>
-                <dl class="entry">
-                  <dt>ID</dt><dd>#local-yaml-ld-context</dd></dt>
-                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:ExpandTest</dd>
-                  <dt>Name</dt><dd>Load a context from a local file in YAML-LD format.</dd></dt>
-                  <dt>Purpose</dt><dd></dd></dt>
-                  <dt>Input</dt><dd><a href="cases/local-context/yamlld-in.yamlld">cases/local-context/yamlld-in.yamlld</a></dd></dt>
-                  <dt>References</dt><dd>(<a href="../index.html#conformance">1</a>)</dd></dt>
-                  <dt>Requirement</dt><dd><strong>must</strong></dd>
-                  
-                  
-                  <dt>Expect</dt><dd><a href="cases/local-context/expanded.yamlld">cases/local-context/expanded.yamlld</a></dd>
-                  
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extractAllScripts</dt><dd>false</dd>
-                    </dl></dd>
-                </dl>
-              </dd>
-
-              <dt id="compact-local-yaml-ld-context">
-                Test compact-local-yaml-ld-context Load a context from a local file in YAML-LD format.
-              </dt>
-              <dd>
-                <dl class="entry">
-                  <dt>ID</dt><dd>#compact-local-yaml-ld-context</dd></dt>
-                  <dt>Type</dt><dd>jld:PositiveEvaluationTest,jld:CompactTest</dd>
-                  <dt>Name</dt><dd>Load a context from a local file in YAML-LD format.</dd></dt>
-                  <dt>Purpose</dt><dd></dd></dt>
-                  <dt>Input</dt><dd><a href="cases/local-context/expanded.yamlld">cases/local-context/expanded.yamlld</a></dd></dt>
-                  <dt>References</dt><dd>(<a href="../index.html#conformance">1</a>)</dd></dt>
-                  <dt>Requirement</dt><dd><strong>must</strong></dd>
-                  <dt>Context</dt><dd><a href="cases/local-context/context.yamlld">cases/local-context/context.yamlld</a></dd>
-                  
-                  <dt>Expect</dt><dd><a href="cases/local-context/compacted.yamlld">cases/local-context/compacted.yamlld</a></dd>
-                  
-                  <dt>Options</dt>
-                    <dd><dl class="options">
-                    <dt>extractAllScripts</dt><dd>false</dd>
-                    </dl></dd>
-                </dl>
-              </dd>
-
               <dt id="flatten">
                 Test flatten compactArrays option
               </dt>
@@ -1540,7 +1494,7 @@
                   <dt>Input</dt><dd><a href="cases/flatten/0044-in.yamlld">cases/flatten/0044-in.yamlld</a></dd></dt>
                   <dt>References</dt><dd>(<a href="../index.html#conformance">1</a>)</dd></dt>
                   <dt>Requirement</dt><dd><strong>must</strong></dd>
-                  <dt>Context</dt><dd><a href="cases/flatten/0044-context.yamlld">cases/flatten/0044-context.yamlld</a></dd>
+                  <dt>Context</dt><dd><a href="cases/flatten/0044-context.jsonld">cases/flatten/0044-context.jsonld</a></dd>
                   
                   <dt>Expect</dt><dd><a href="cases/flatten/0044-out.yamlld">cases/flatten/0044-out.yamlld</a></dd>
                   
